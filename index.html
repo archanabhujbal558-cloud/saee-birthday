@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffb6d5">
+<title>Happy Birthday, Saee 🎀</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Playfair+Display:ital,wght@0,600;1,500;1,700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+[hidden]{display:none!important}
+:root{
+--pink-1:#fff0f6; --pink-2:#ffd6e8; --pink-3:#ffb3d1; --pink-4:#ff8cb8; --rose:#e8588f;
+--lav-1:#efe6ff; --lav-2:#d6c4ff; --lav-3:#b79cf5; --peach:#ffe0d0; --cream:#fff8f3;
+--gold:#f2d49b; --plum:#4b2457; --plum-soft:#7a4a86;
+--hand:'Caveat','Segoe Print','Bradley Hand',cursive;
+--serif:'Playfair Display',Georgia,'Times New Roman',serif;
+--sans:'Quicksand','Trebuchet MS',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:var(--pink-2);font-family:var(--sans);color:var(--plum)}
+body{background:linear-gradient(160deg,#ffd6e8,#f3d6ff,#ffe3ee,#e6dbff);background-size:300% 300%;animation:bg 14s ease infinite}
+@keyframes bg{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+button{font-family:inherit;cursor:pointer;border:0}
+:focus-visible{outline:3px solid var(--lav-3);outline-offset:3px}
+
+/* ---------- ambient layers ---------- */
+#ambient,#fx{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+#ambient{z-index:1}
+#fx{z-index:60}
+.float{position:absolute;bottom:-10vh;opacity:0;animation:rise linear infinite;will-change:transform}
+@keyframes rise{0%{transform:translateY(0) translateX(0) rotate(0);opacity:0}10%{opacity:.75}90%{opacity:.6}100%{transform:translateY(-120vh) translateX(var(--dx,30px)) rotate(var(--rot,40deg));opacity:0}}
+.petal{position:absolute;top:-8vh;opacity:.8;animation:fall linear infinite;will-change:transform}
+@keyframes fall{to{transform:translateY(115vh) translateX(var(--dx,60px)) rotate(360deg)}}
+.butterfly{position:absolute;font-size:28px;animation:flutter 22s linear infinite;left:-10vw;top:30vh;opacity:.9}
+@keyframes flutter{0%{transform:translate(0,0) rotate(10deg)}25%{transform:translate(35vw,-12vh) rotate(-10deg)}50%{transform:translate(70vw,8vh) rotate(12deg)}75%{transform:translate(95vw,-10vh) rotate(-8deg)}100%{transform:translate(120vw,4vh) rotate(10deg)}}
+.pop{position:fixed;pointer-events:none;z-index:90;font-size:26px;animation:popUp 1s ease-out forwards}
+@keyframes popUp{0%{transform:translate(-50%,-50%) scale(.2);opacity:1}30%{transform:translate(-50%,-90%) scale(1.3)}100%{transform:translate(calc(-50% + var(--dx)),-260%) scale(.8);opacity:0}}
+.confetti{position:absolute;top:-5vh;width:10px;height:14px;border-radius:3px;animation:conf 2.8s ease-in forwards}
+@keyframes conf{to{transform:translate(var(--cx),110vh) rotate(var(--cr));opacity:.9}}
+
+/* ---------- intro envelope ---------- */
+#intro{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center;
+background:radial-gradient(circle at 50% 30%,#fff0f6,#ffc4dd 60%,#e2ccff);transition:opacity .9s ease,transform .9s ease}
+#intro.gone{opacity:0;transform:scale(1.15);pointer-events:none}
+.intro-title{font-family:var(--hand);font-size:clamp(28px,8vw,40px);line-height:1.15;color:var(--plum);animation:bounceIn .9s both .2s}
+@keyframes bounceIn{0%{transform:scale(.4);opacity:0}60%{transform:scale(1.08);opacity:1}100%{transform:scale(1)}}
+.envelope{position:relative;width:min(78vw,320px);aspect-ratio:1.45;margin-top:6px;animation:envFloat 3.4s ease-in-out infinite}
+@keyframes envFloat{50%{transform:translateY(-10px) rotate(-1.5deg)}}
+.env-body{position:absolute;inset:0;background:linear-gradient(145deg,#ffc2dc,#ff9dc6);border-radius:16px;box-shadow:0 16px 34px rgba(232,88,143,.35)}
+.env-flap{position:absolute;left:0;right:0;top:0;height:58%;background:linear-gradient(160deg,#ffd9ea,#ffabcf);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .8s ease;z-index:3;border-radius:16px 16px 0 0}
+.env-letter{position:absolute;left:9%;right:9%;top:10%;bottom:8%;background:var(--cream);border-radius:10px;z-index:2;display:flex;align-items:center;justify-content:center;font-size:44px;transition:transform .9s ease .35s}
+.env-bow{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);font-size:46px;z-index:4;transition:opacity .4s;filter:drop-shadow(0 4px 6px rgba(0,0,0,.15))}
+.envelope.open .env-flap{transform:rotateX(180deg)}
+.envelope.open .env-bow{opacity:0}
+.envelope.open .env-letter{transform:translateY(-55%) scale(1.08)}
+.btn{background:linear-gradient(135deg,#ff8cb8,#b79cf5);color:#fff;font-weight:700;font-size:17px;padding:15px 28px;border-radius:999px;box-shadow:0 10px 22px rgba(183,156,245,.55);transition:transform .15s}
+.btn:active{transform:scale(.92)}
+.pulse{animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.07)}}
+
+/* ---------- top bar ---------- */
+#topbar{position:fixed;z-index:40;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top)) 14px 8px;pointer-events:none}
+#topbar>*{pointer-events:auto}
+.brand{font-family:var(--hand);font-size:24px;color:var(--rose);background:rgba(255,255,255,.55);backdrop-filter:blur(8px);padding:2px 14px;border-radius:999px}
+#musicBtn{display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.75);backdrop-filter:blur(8px);color:var(--rose);font-weight:700;padding:8px 14px;border-radius:999px;box-shadow:0 6px 14px rgba(232,88,143,.22);font-size:14px;transition:transform .15s}
+#musicBtn:active{transform:scale(.9)}
+#musicBtn .note{display:inline-block}
+#musicBtn.on .note{animation:spin 2.4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#toast{position:fixed;z-index:95;left:50%;top:70px;transform:translate(-50%,-20px);background:#fff;color:var(--plum);padding:10px 16px;border-radius:14px;box-shadow:0 10px 24px rgba(0,0,0,.15);font-size:14px;font-weight:600;opacity:0;transition:.4s;max-width:88vw;text-align:center;pointer-events:none}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- deck ---------- */
+#deck{position:fixed;inset:0;z-index:10;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;overscroll-behavior:contain}
+#deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;width:100%;height:100%;scroll-snap-align:center;scroll-snap-stop:always;overflow-y:auto;overflow-x:hidden;padding:calc(64px + env(safe-area-inset-top)) 18px calc(96px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;scrollbar-width:none}
+.slide::-webkit-scrollbar{display:none}
+.slide>.wrap{width:100%;max-width:480px;margin:auto 0;display:flex;flex-direction:column;gap:14px}
+.tag{align-self:center;font-family:var(--hand);font-size:22px;color:var(--rose);background:#fff;padding:2px 16px;border-radius:999px;box-shadow:0 5px 12px rgba(232,88,143,.2);transform:rotate(-2deg)}
+h1,h2{font-family:var(--serif);font-style:italic;font-weight:700;text-align:center;line-height:1.15;color:var(--plum)}
+h1{font-size:clamp(34px,10vw,46px)}
+h2{font-size:clamp(26px,7.6vw,34px)}
+.sub{text-align:center;font-size:17px;line-height:1.5;color:var(--plum-soft);font-weight:500}
+.card{background:rgba(255,255,255,.78);backdrop-filter:blur(10px);border-radius:24px;padding:16px 18px;font-size:16.5px;line-height:1.6;font-weight:500;box-shadow:0 10px 26px rgba(183,156,245,.28);border:1.5px solid rgba(255,255,255,.9)}
+.card:nth-child(even){border-radius:24px 24px 24px 6px}
+.card:nth-child(odd){border-radius:24px 24px 6px 24px}
+.card strong{color:var(--rose)}
+.mr{display:block;margin-top:8px;font-family:var(--hand);font-size:23px;line-height:1.2;color:var(--rose)}
+.cap{font-family:var(--hand);font-size:25px;line-height:1.25;text-align:center;color:var(--rose)}
+.slide.active .wrap>*{animation:cardIn .7s cubic-bezier(.2,1.4,.4,1) both}
+.slide.active .wrap>:nth-child(2){animation-delay:.08s}.slide.active .wrap>:nth-child(3){animation-delay:.16s}
+.slide.active .wrap>:nth-child(4){animation-delay:.24s}.slide.active .wrap>:nth-child(5){animation-delay:.32s}
+.slide.active .wrap>:nth-child(6){animation-delay:.4s}.slide.active .wrap>:nth-child(7){animation-delay:.48s}
+.slide.active .wrap>*:nth-child(n+8){animation-delay:.56s}
+@keyframes cardIn{0%{transform:translateY(34px) scale(.9);opacity:0}100%{transform:none;opacity:1}}
+.tapme{cursor:pointer;transition:transform .15s}
+.tapme:active{transform:scale(.94) rotate(-1deg)}
+
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:9px;justify-content:center}
+.chip{background:#fff;color:var(--plum);padding:9px 15px;border-radius:999px;font-weight:700;font-size:15px;box-shadow:0 5px 12px rgba(183,156,245,.3);transition:transform .2s}
+.chip.on{background:linear-gradient(135deg,#ff8cb8,#b79cf5);color:#fff;transform:scale(1.1) rotate(-3deg)}
+.emojis{display:flex;justify-content:center;gap:10px;font-size:34px;flex-wrap:wrap}
+.emojis span{display:inline-block;animation:bob 2.4s ease-in-out infinite}
+.emojis span:nth-child(2n){animation-delay:.3s}.emojis span:nth-child(3n){animation-delay:.6s}
+@keyframes bob{50%{transform:translateY(-9px) rotate(6deg)}}
+
+/* scenes */
+.scene{position:relative;height:170px;border-radius:26px;overflow:hidden;box-shadow:0 12px 28px rgba(183,156,245,.35);background:linear-gradient(180deg,#ffe3f0,#fff4f9)}
+.scene .e{position:absolute;line-height:1;user-select:none}
+.big{font-size:54px}.mid{font-size:36px}.sm{font-size:22px}
+.hero-scene{height:230px;background:linear-gradient(180deg,#ffc9e2,#e9d8ff)}
+.teddy{left:50%;bottom:14px;transform:translateX(-50%);font-size:92px;transform-origin:bottom center}
+.wave{position:absolute;left:calc(50% + 44px);bottom:92px;font-size:40px;transform-origin:70% 80%;animation:waving 1.1s ease-in-out infinite}
+@keyframes waving{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(28deg)}}
+.chick{animation:hop 1.1s ease-in-out infinite}
+@keyframes hop{0%,100%{transform:translateY(0) scaleY(1)}40%{transform:translateY(-26px) scaleY(1.08)}60%{transform:translateY(-26px)}90%{transform:translateY(0) scaleY(.88)}}
+.twinkle{animation:tw 2s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1.15)}}
+.drift{animation:drift 9s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translateX(40px)}}
+.desk{left:12%;right:12%;bottom:0;height:46px;background:#f3c9a8;border-radius:14px 14px 0 0}
+.duck-walk{animation:duck 7s linear infinite;bottom:46px}
+@keyframes duck{0%{left:-12%}100%{left:105%}}
+.bubble{position:absolute;background:#fff;padding:6px 12px;border-radius:14px;font-weight:700;font-size:14px;box-shadow:0 5px 12px rgba(0,0,0,.1)}
+.night{background:linear-gradient(180deg,#2c1a54,#6b3f9c 70%,#c986c9)}
+.dots span{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--rose);margin:0 2px;animation:dot 1.2s infinite}
+.dots span:nth-child(2){animation-delay:.2s}.dots span:nth-child(3){animation-delay:.4s}
+@keyframes dot{0%,80%,100%{transform:scale(.5);opacity:.4}40%{transform:scale(1.2);opacity:1}}
+.ring{animation:ring 2.2s ease-in-out infinite}
+@keyframes ring{0%,100%{transform:rotate(0)}10%,30%{transform:rotate(-14deg)}20%,40%{transform:rotate(14deg)}50%{transform:rotate(0)}}
+.road{left:0;right:0;bottom:0;height:46px;background:linear-gradient(180deg,#f7d6e6,#eec1d8)}
+.bike{bottom:38px;animation:ride 8s linear infinite}
+.bike.b2{animation-delay:-.9s}
+@keyframes ride{0%{left:-18%}100%{left:108%}}
+.garba{background:linear-gradient(180deg,#3b1b5e,#8a3fa8 60%,#ff7fb5)}
+.light{position:absolute;top:6px;font-size:20px;animation:tw 1.8s ease-in-out infinite}
+.dance{animation:sway 1.6s ease-in-out infinite;transform-origin:bottom}
+@keyframes sway{0%,100%{transform:rotate(-9deg) translateY(0)}50%{transform:rotate(9deg) translateY(-8px)}}
+.spin{animation:spin 6s linear infinite}
+.hour{height:200px;animation:skyshift 9s ease-in-out infinite alternate}
+@keyframes skyshift{0%{background:linear-gradient(180deg,#fff4d6,#ffe9f2)}100%{background:linear-gradient(180deg,#ff9f80,#ff8cb8 55%,#9c7cf0)}}
+.fadeA{animation:fa 9s ease-in-out infinite alternate}
+.fadeB{animation:fb 9s ease-in-out infinite alternate}
+@keyframes fa{0%{opacity:1}55%,100%{opacity:0}}
+@keyframes fb{0%,45%{opacity:0}100%{opacity:1}}
+
+/* letter */
+.letter{background:#fffaf5;border-radius:10px 10px 22px 22px;padding:22px 20px;box-shadow:0 14px 30px rgba(183,156,245,.35);background-image:repeating-linear-gradient(transparent 0 31px,#f5d9e6 31px 32px);font-family:var(--hand);font-size:23px;line-height:32px;color:#5a2d63;position:relative}
+.letter h3{font-family:var(--serif);font-style:italic;font-size:20px;line-height:28px;color:var(--rose);margin:10px 0 0}
+.letter p{margin:0 0 10px}
+.letter .sign{text-align:right;color:var(--rose)}
+.letter .seal{position:absolute;top:-16px;right:18px;font-size:34px}
+
+/* cake */
+.cake-wrap{display:flex;flex-direction:column;align-items:center;padding-top:30px}
+.cake{position:relative;width:190px;height:150px}
+.layer{position:absolute;left:50%;transform:translateX(-50%);border-radius:18px}
+.l1{bottom:0;width:190px;height:60px;background:linear-gradient(#ffb3d1,#ff8cb8)}
+.l2{bottom:52px;width:140px;height:50px;background:linear-gradient(#fff,#ffe0ee)}
+.frost{position:absolute;left:0;right:0;top:-6px;height:14px;background:#fff;border-radius:14px}
+.candle{position:absolute;bottom:100px;width:10px;height:36px;border-radius:4px;background:repeating-linear-gradient(45deg,#c9b6ff 0 6px,#fff 6px 12px);cursor:pointer;border:0;padding:0}
+.candle::before{content:"";position:absolute;left:50%;top:-20px;width:14px;height:20px;transform:translateX(-50%);border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(#fff 15%,#ffd36b 60%,#ff9d57);animation:flick .35s infinite alternate;transition:.4s;box-shadow:0 0 0 rgba(255,211,107,0);opacity:.35}
+.candle.lit::before{opacity:1;box-shadow:0 0 22px 10px rgba(255,211,107,.85);transform:translateX(-50%) scale(1.35)}
+@keyframes flick{to{transform:translateX(-50%) scale(1.1,.92) rotate(5deg)}}
+.candle:nth-child(3){left:38px}.candle:nth-child(4){left:90px}.candle:nth-child(5){right:38px}
+.cake-msg{max-height:0;overflow:hidden;opacity:0;transition:all .8s ease;text-align:center}
+.cake-msg.show{max-height:3200px;opacity:1;margin-top:18px}
+
+/* photos */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px 14px;padding:8px 6px;align-items:start}
+.polaroid{background:#fff;padding:9px 9px 10px;border-radius:6px;box-shadow:0 10px 22px rgba(120,70,140,.25);position:relative;transition:transform .25s;cursor:pointer}
+.grid .polaroid:nth-child(1){transform:rotate(-3deg)}.grid .polaroid:nth-child(2){transform:rotate(2.5deg)}
+.grid .polaroid:nth-child(3){transform:rotate(2deg)}.grid .polaroid:nth-child(4){transform:rotate(-2.5deg)}
+.polaroid:active{transform:scale(1.05) rotate(0)!important}
+.polaroid::before{content:"";position:absolute;top:-9px;left:50%;width:52px;height:18px;transform:translateX(-50%) rotate(-3deg);background:rgba(255,214,232,.85);border-radius:3px;z-index:2}
+.ph{border-radius:3px;overflow:hidden;background:linear-gradient(135deg,#ffe3f0,#e6dbff);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;color:var(--plum-soft);font-size:13px;font-weight:700;text-align:center;padding:0}
+.ph img{width:100%;height:auto;display:block}
+.ph.empty{aspect-ratio:1/1;padding:10px;line-height:1.4}
+#lightbox .ph img{max-height:72vh;object-fit:contain;background:#fff}
+.ph .em{font-size:30px}
+.pcap{font-family:var(--hand);font-size:20px;line-height:1.1;text-align:center;margin-top:7px;color:var(--plum)}
+.pcap:empty{display:none}
+.solo{width:min(100%,340px);margin:8px auto}
+.solo.l{transform:rotate(-2.5deg)}.solo.r{transform:rotate(2.5deg)}
+#lightbox{position:fixed;inset:0;z-index:75;background:rgba(75,36,87,.78);display:none;align-items:center;justify-content:center;padding:24px}
+#lightbox.show{display:flex}
+#lightbox .polaroid{width:min(90vw,420px);transform:rotate(-1.5deg);animation:cardIn .5s both}
+
+/* nav */
+#nav{position:fixed;z-index:40;left:0;right:0;bottom:0;padding:10px 16px calc(14px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;gap:10px;pointer-events:none}
+#nav>*{pointer-events:auto}
+.navbtn{width:50px;height:50px;border-radius:50%;background:#fff;color:var(--rose);font-size:22px;font-weight:700;box-shadow:0 8px 18px rgba(232,88,143,.3);transition:transform .15s}
+.navbtn:active{transform:scale(.85)}
+.navbtn:disabled{opacity:.35}
+#dots{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;max-width:58vw;background:rgba(255,255,255,.55);padding:8px 12px;border-radius:999px;backdrop-filter:blur(8px)}
+#dots i{width:7px;height:7px;border-radius:50%;background:var(--pink-3);transition:.3s}
+#dots i.on{width:20px;border-radius:6px;background:var(--rose)}
+.hint{text-align:center;font-family:var(--hand);font-size:22px;color:var(--plum-soft);animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(8px)}}
+
+#musicBtn.attn{background:linear-gradient(135deg,#ff8cb8,#b79cf5);color:#fff;animation:pulse 1.6s ease-in-out infinite}
+
+@media (prefers-reduced-motion:reduce){
+*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+#deck{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<div id="ambient" aria-hidden="true"></div>
+<div id="fx" aria-hidden="true"></div>
+
+<!-- INTRO ENVELOPE -->
+<section id="intro" aria-label="Surprise envelope">
+<div class="intro-title">Hey Badmash! 🎀<br>Someone has something to tell you.</div>
+<div class="envelope" id="envelope" aria-hidden="true">
+<div class="env-body"></div>
+<div class="env-letter">💌</div>
+<div class="env-flap"></div>
+<div class="env-bow">🎀</div>
+</div>
+<button class="btn pulse" id="openBtn">Open your little surprise 💗</button>
+</section>
+
+<header id="topbar" hidden>
+<div class="brand">for Saee 🎀</div>
+<button id="musicBtn" class="attn" aria-label="Play or pause music" aria-pressed="false"><span class="note">🎵</span><span id="musicTxt">Music</span></button>
+</header>
+<div id="toast" role="status"></div>
+
+<!-- MUSIC: put your song in the same folder and keep this name (or change it here) -->
+<audio id="bgm" src="Tenu%20Sang%20Rakhna.mp3" loop preload="none"></audio>
+
+<!-- PHOTO LIGHTBOX -->
+<div id="lightbox" aria-label="Photo viewer"></div>
+
+<main id="deck" hidden>
+
+<!-- 1 WELCOME -->
+<section class="slide" data-title="Welcome">
+<div class="wrap">
+<div class="scene hero-scene">
+<span class="e twinkle" style="left:10%;top:14%;font-size:26px">✨</span>
+<span class="e twinkle" style="right:12%;top:20%;font-size:22px;animation-delay:.7s">⭐</span>
+<span class="e drift" style="left:6%;top:42%;font-size:40px">☁️</span>
+<span class="e drift" style="right:6%;top:34%;font-size:34px;animation-delay:-3s">☁️</span>
+<span class="e teddy tapme" id="teddy" role="img" aria-label="Waving teddy">🧸</span>
+<span class="wave">👋</span>
+<span class="e chick tapme" style="left:14%;bottom:14px;font-size:50px">🐥</span>
+<span class="e chick tapme" style="right:14%;bottom:14px;font-size:44px;animation-delay:.4s">🐤</span>
+</div>
+<h1>Happy Birthday, Saee! 🎀</h1>
+<p class="sub">To my favourite Badmash, my little Butki and the sister I never had. 💗</p>
+<button class="btn pulse" data-go="1" style="align-self:center">Enter your little world 🌸</button>
+<p class="hint">swipe or tap the arrows 👉</p>
+</div>
+</section>
+
+<!-- 2 MEET SAEE (no Marathi, as asked) -->
+<section class="slide" data-title="Meet Saee">
+<div class="wrap">
+<h2>Saee, aka Badmash, aka Butki</h2>
+<div class="card tapme">Online, you're <strong>Badmash</strong>. Offline, you're my <strong>Butki</strong>. Two names, one person, and both of them are so special to me. 💗</div>
+<div class="chips" id="traits">
+<button class="chip">Emotional 🥺</button><button class="chip">Loving 💗</button><button class="chip">Creative 🎨</button>
+<button class="chip">Overthinker 🌀</button><button class="chip">Childish 🐣</button><button class="chip">Moody 🌦️</button><button class="chip">Dreamy ☁️</button>
+</div>
+<div class="card">You feel everything so deeply, Saee. Even the tiniest things can hurt you, and you don't always say it out loud. When you love someone, you give them your whole heart, care like crazy, and quietly hope to get the same effort back. I've always noticed that about you. 🥺</div>
+<div class="card">You love anything aesthetic: photography, editing, dressing up, making everything pretty in your own way. You're attached to your people, and you're the kind of person who does little things just to make them smile. And yes, you overthink. One minute you're laughing, the next you're lost somewhere in your head, and honestly, that's part of what makes you, you. Oh, and you'll always have a soft spot for Bollywood love songs. 🌷🎶</div>
+<div class="card"><strong>Your dreams</strong> ✈️<br>In India: <strong>Kashmir</strong> 🏔️<br>Outside India: <strong>Paris</strong> 🗼<br>And a life where you live freely, alone if you want, without anyone putting limits on you.</div>
+<div class="emojis" aria-label="Her favourite symbols"><span>🐥</span><span>🐤</span><span>🐣</span><span>🦢</span><span>🐧</span><span>🦋</span></div>
+</div>
+</section>
+
+<!-- 3 HOW IT STARTED (no Marathi) -->
+<section class="slide" data-title="How it started">
+<div class="wrap">
+<h2>Before I met you… 🌸</h2>
+<div class="scene">
+<span class="e big drift" style="left:12%;top:26%">👩‍🏫</span>
+<span class="e mid twinkle" style="left:44%;top:20%">📞</span>
+<span class="e big" style="right:12%;top:30%">📖</span>
+<div class="bubble" style="left:34%;top:70%">🤔</div>
+</div>
+<div class="card">We first found each other through our tuition teacher. And funnily enough, I met your <strong>mother</strong> before I ever met you.</div>
+<div class="card">My teacher called me and said your mother and I shared the same surname: <strong>Bhujbal</strong>. She asked if I knew her. I said no.</div>
+<div class="card">After your mother left, I asked my teacher why she'd asked. She explained that two kids were joining our tuition: a younger son, and a daughter my age. That daughter was Saee. 🎀</div>
+<div class="card tapme"><strong>Our first real meeting</strong> happened when 9th standard had just started. Our tuition was in a society. I was sitting with Ma'am in her office when you walked in and sat right in front of me. I had no idea how special you'd become in my life. 🥹</div>
+</div>
+</section>
+
+<!-- 4 POLYNOMIALS & TISSUES -->
+<section class="slide" data-title="Polynomials and Tissues">
+<div class="wrap">
+<h2>The Polynomials &amp; Tissues Era 📚</h2>
+<div class="scene">
+<span class="e big" style="left:16%;bottom:44px">🧒</span>
+<span class="e big" style="left:34%;bottom:44px">👧</span>
+<span class="e mid" style="left:26%;bottom:50px">📖</span>
+<div class="desk e"></div>
+<span class="e mid duck-walk">🦆</span>
+<div class="bubble" style="right:8%;top:16%">🦆</div>
+</div>
+<div class="card">We were studying <strong>Polynomials</strong> in Maths and <strong>Tissues</strong> in Science. I still remember those chapters so clearly.<span class="mr">Mala ajunhi te chapters ekdam aathvatat, Butki.</span></div>
+<div class="card">I was way ahead of you in studies, and because you were a bit slower, our teacher kept telling me to slow down. 😭<span class="mr">"Jara halu re, tichya barobar chal," asa Ma'am mhanaycha.</span></div>
+<div class="card tapme">I used to tease you and call you <strong>"slow like a duck, mand buddhak."</strong> 🦆 You weren't racing through the chapters like I was, and I still remember that. It makes me smile, and my eyes a little teary too. 💗<span class="mr">Tevha tula chidvaycho, aata te aathvun hasu yeta.</span></div>
+</div>
+</section>
+
+<!-- 5 2 AM -->
+<section class="slide" data-title="2 AM">
+<div class="wrap">
+<h2>The 2 AM Conversation 🌙</h2>
+<div class="scene night">
+<span class="e big drift" style="right:10%;top:10%">🌙</span>
+<span class="e sm twinkle" style="left:10%;top:14%">⭐</span>
+<span class="e sm twinkle" style="left:30%;top:36%;animation-delay:.5s">✨</span>
+<span class="e sm twinkle" style="left:52%;top:12%;animation-delay:1s">⭐</span>
+<span class="e big ring" style="left:14%;bottom:18px">📱</span>
+<div class="bubble" style="left:38%;bottom:30px"><span class="dots"><span></span><span></span><span></span></span></div>
+</div>
+<div class="card">One night, I was texting my girlfriend when I noticed you were online. I messaged you and asked why you were awake so late. It was already <strong>2 AM</strong>. I told you to go to sleep.<span class="mr">"Ardhi ratra jhali ahe, zop ki aata," mhanalo hoto mi.</span></div>
+<div class="card">Instead, we started talking, introducing ourselves and getting to know each other.</div>
+<div class="card tapme">That random conversation became the beginning of our friendship. And slowly, we became <strong>brother and sister</strong>. 💗 Sometimes I wonder what would have happened if you hadn't been online that night…<span class="mr">Tya raatri tu online nasti tar? Vichar karun pan bhiti vatte.</span></div>
+</div>
+</section>
+
+<!-- 6 BICYCLE -->
+<section class="slide" data-title="Bicycle rides">
+<div class="wrap">
+<h2>Bicycle Rides &amp; Secrets 🚲</h2>
+<div class="scene" style="background:linear-gradient(180deg,#ffe3f0,#e9f6ff)">
+<span class="e sm drift" style="left:10%;top:10%">☁️</span>
+<span class="e sm drift" style="right:10%;top:20%;animation-delay:-4s">☁️</span>
+<span class="e sm twinkle" style="left:20%;bottom:50px">🌸</span>
+<span class="e sm twinkle" style="left:58%;bottom:52px;animation-delay:.6s">🌷</span>
+<span class="e sm twinkle" style="left:82%;bottom:50px;animation-delay:1.1s">🌸</span>
+<span class="e sm drift" style="left:40%;top:44%">🦋</span>
+<div class="road e"></div>
+<span class="e big bike">🚲</span>
+<span class="e big bike b2">🚲</span>
+</div>
+<div class="card">When your younger brother left the tuition, you and I started going home together on our bicycles. Those rides became such an important part of our friendship.<span class="mr">Aapli ti cycle var ghari jaanyachi vaat, majha khoop aavadta.</span></div>
+<div class="card">We shared <strong>secrets</strong>, our relationship experiences, and things we couldn't easily tell other people. I told you about my girlfriend. You told me about your boyfriend. We trusted each other. They were simple moments, but they became important memories. 🫶<span class="mr">Saadhya goshti hotya, pan aata tya sagalyat mothya athvani vatatat.</span></div>
+</div>
+</section>
+
+<!-- 7 CHOCOLATE -->
+<section class="slide" data-title="Chocolate incident">
+<div class="wrap">
+<h2>The Chocolate Incident 🍫</h2>
+<div class="scene">
+<span class="e big chick" style="left:20%;top:38%">🍫</span>
+<span class="e mid chick" style="left:48%;top:46%;animation-delay:.3s">🍬</span>
+<span class="e mid chick" style="left:70%;top:40%;animation-delay:.6s">🍫</span>
+<span class="e sm twinkle" style="left:8%;top:12%">😂</span>
+<span class="e sm twinkle" style="right:8%;top:14%;animation-delay:.5s">😂</span>
+</div>
+<div class="card">Okay, I have to tell this one with all the love in the world 😂. You had preserved chocolates and wrappers from the boyfriend who eventually cheated on you.<span class="mr">Mi hasun hasun veda zaloy ra tevha!</span></div>
+<div class="card tapme">I laughed so hard I couldn't stop. I still remember it and smile. No judgement at all, Butki, just a lot of giggles. 🍫💗<span class="mr">Kharach, kahi judge karat nahi, fakt khup hasu yeta.</span></div>
+</div>
+</section>
+
+<!-- 8 DISTANCE -->
+<section class="slide" data-title="The distance">
+<div class="wrap">
+<h2>The Distance 🌥️</h2>
+<div class="scene" style="background:linear-gradient(180deg,#efe6ff,#fff0f6)">
+<span class="e big drift" style="left:14%;top:30%">☁️</span>
+<span class="e big drift" style="right:14%;top:40%;animation-delay:-5s">☁️</span>
+<span class="e mid twinkle" style="left:46%;top:38%">🦋</span>
+</div>
+<div class="card">Things weren't always perfect, and I want to be honest about that. The biggest reason we drifted was that we left tuition. Once it ended, we stopped seeing each other regularly, and months passed without proper contact.<span class="mr">Tuition sutlyavar aapli bhet kami zali, ani mahine nighun gele.</span></div>
+<div class="card">We both got busy with our own lives. We both went through breakups. I broke up with my girlfriend, and two or three months later you went through yours. You supported me emotionally during my breakup. You were there for me. 🫶<span class="mr">Mazya tya kathin veli tu majhyasobat hotis, he mi kadhi visrnar nahi.</span></div>
+<div class="card">We both had some ego and self-respect, and sometimes neither of us said what we were actually feeling. There were a few misunderstandings involving Tanishka, but there was never a big fight.</div>
+<div class="card tapme">I don't know exactly how you experienced all of this from your side, and I don't want to blame you, ever. If something is bothering you, you can tell me openly. I'm always listening. 💗<span class="mr">Kahi vatla tar thet sang mala, mi aiktoy.</span></div>
+</div>
+</section>
+
+<!-- 9 THANK YOU -->
+<section class="slide" data-title="Thank you">
+<div class="wrap">
+<h2>Thank You, Butki 🙏</h2>
+<div class="scene">
+<span class="e big chick" style="left:40%;top:30%">📱</span>
+<span class="e mid twinkle" style="left:22%;top:26%">💗</span>
+<span class="e mid twinkle" style="right:22%;top:30%;animation-delay:.6s">🔑</span>
+</div>
+<div class="card">There's something I've wanted to thank you for properly. You trusted me with your <strong>Instagram account</strong>. You gave me access so I could talk to my girlfriend and try to patch things up.<span class="mr">Tu majhyavar itka vishwas dakhavlas, mala te khup mothe vatle.</span></div>
+<div class="card">I know that was really personal, and I'm genuinely grateful you trusted me with it. Thank you for supporting me through that difficult time too. Thank you, Butki. 💗<span class="mr">Manapasun dhanyavad, Butki.</span></div>
+</div>
+</section>
+
+<!-- 10 GARBA -->
+<section class="slide" data-title="Garba night">
+<div class="wrap">
+<h2>The Garba Night 💃</h2>
+<div class="scene garba">
+<span class="light" style="left:6%">💡</span><span class="light" style="left:24%;animation-delay:.3s">🪔</span><span class="light" style="left:44%;animation-delay:.6s">💡</span><span class="light" style="left:64%;animation-delay:.9s">🪔</span><span class="light" style="left:84%;animation-delay:1.2s">💡</span>
+<span class="e twinkle" style="left:12%;top:42%">✨</span><span class="e twinkle" style="right:12%;top:46%;animation-delay:.7s">✨</span>
+<span class="e big dance" style="left:30%;bottom:10px">💃</span>
+<span class="e big dance" style="left:54%;bottom:10px;animation-delay:.5s">🕺</span>
+</div>
+<p class="cap">"Some nights become memories we never want to end."</p>
+<div class="card">This was one of the most beautiful experiences of my life. That night, I was completely myself. I wasn't pretending to be Sigma, and I wasn't trying to look cool or emotionless. I was simply enjoying myself with you and everyone else. 🌙<span class="mr">Tya raatri mi ekdam khara mi hoto, kunalahi dakhvaychi garaj navhti.</span></div>
+<div class="card tapme">I remember how you were <strong>playfully controlling</strong> me 😭 You told me not to talk to certain girls or boys without asking you first, and I actually listened. Normally I don't listen to people easily, but you were the first person I willingly listened to that much. You had a special level of trust and influence in my life, and I even blocked someone very precious to me because of that decision. It's a funny, affectionate memory about the unusual trust we shared, not something I expect from you. 💗<span class="mr">"Mala vichaarlya shivay bolu nakos," asa tu mhanalis, ani mi kharach aikla! Mi sahaj konacha aikat nahi, pan tuzha aiklo.</span></div>
+<div class="polaroid solo l" data-lb>
+<div class="ph"><img src="garba-pair.jpg" alt="Saee and me on Garba night" loading="lazy"></div>
+<div class="pcap">Garba night 💃</div>
+</div>
+<div class="card"><strong>The dance.</strong> We danced together. You gave me your nail extensions, and because of them you couldn't manage your food easily, so I fed you. I remember thinking: <em>"I wish this dance would never end."</em> That moment was genuinely special to me. 🥹<span class="mr">Tya kshani mala vatla, he nrutya kadhi sampuch naye.</span></div>
+<div class="polaroid solo r" data-lb>
+<div class="ph"><img src="feeding.jpg" alt="Feeding Saee on Garba night" loading="lazy"></div>
+<div class="pcap">The feeding moment 🥹</div>
+</div>
+<div class="scene" style="height:110px;background:linear-gradient(180deg,#ffd9ec,#ffeef6)">
+<span class="e big spin" style="left:20%;top:22%">💅</span>
+<span class="e big chick" style="left:56%;top:22%">🍽️</span>
+<span class="e sm twinkle" style="left:44%;top:12%">✨</span>
+</div>
+<div class="card tapme"><strong>The unfinished reel. 🎬</strong> We planned to make an Instagram reel together, but I couldn't make it happen because of my boards and pre-boards. I'm sorry about that. I haven't forgotten, and I promise that someday we will make that reel.<span class="mr">Mi visrlo nahi, Butki. Ek diwas aapan te reel nakki karnar.</span></div>
+</div>
+</section>
+
+<!-- 11 LITTLE THINGS -->
+<section class="slide" data-title="Little things">
+<div class="wrap">
+<h2>The Little Things I Miss 🐣</h2>
+<div class="chips" id="missChips">
+<button class="chip" data-t="Your childish baby voice. 🥹">Baby voice</button>
+<button class="chip" data-t="Your baby face and your little expressions. 🐥">Baby face</button>
+<button class="chip" data-t="Your adorable crying face. 😭💗">Crying face</button>
+<button class="chip" data-t="The way you talk. ✨">Way of talking</button>
+<button class="chip" data-t="Teasing you about your height, always with love. 🤏">Height teasing</button>
+<button class="chip" data-t="Trying to imitate you and failing so badly. 😂">Imitating you</button>
+</div>
+<div class="card" id="missOut" style="text-align:center;min-height:70px;display:flex;align-items:center;justify-content:center">Tap a bubble to see what I miss ☝️</div>
+<div class="scene" style="height:120px"><span class="e big chick" style="left:44%;top:26%">🐥</span><span class="e mid twinkle" style="left:20%;top:30%">💗</span><span class="e mid twinkle" style="right:20%;top:30%;animation-delay:.5s">🎀</span></div>
+<div class="card">I used to love that childish version of you: your baby voice, your baby face, your little expressions. I haven't seen that side of you properly in a long time. The last time I remember was during tuition, while we were studying the Hitler chapter. Sir said something, and I remember your expression. It's been around six months, maybe even a year. I miss it. 🥺<span class="mr">Tuza to lahan mulisarkha awaaz ani chehra, mala khup aathvato.</span></div>
+<div class="card">And yes, I miss teasing you about your height, because you're so much shorter than me. I also tried to behave like you and imitate you, and failed completely. That failure made us both laugh uncontrollably. 😂<span class="mr">Tujhi nakkal karaychi, ani poorna fail vhaycho, mag donhi hasun hasun lotpot.</span></div>
+</div>
+</section>
+
+<!-- 12 ONE HOUR -->
+<section class="slide" data-title="One hour">
+<div class="wrap">
+<h2>The One Hour I Want Back ⏳</h2>
+<div class="scene hour">
+<div class="fadeA e" style="inset:0">
+<span class="e big" style="left:22%;bottom:40px">🧒</span><span class="e big" style="left:42%;bottom:40px">👧</span>
+<span class="e mid" style="left:34%;top:30%">📚</span><span class="e mid" style="right:14%;top:20%">🖍️</span>
+<div class="desk e" style="height:36px"></div>
+</div>
+<div class="fadeB e" style="inset:0">
+<span class="e big" style="right:12%;top:14%">🌇</span>
+<div class="road e"></div>
+<span class="e big bike" style="bottom:38px">🚲</span><span class="e big bike b2" style="bottom:38px">🚲</span>
+</div>
+</div>
+<div class="card">If I could relive just one hour from our entire friendship, I wouldn't choose a birthday or a party.<span class="mr">Mala vadhdivas kinva party nako, mala fakt ek tas parat pahije.</span></div>
+<div class="card tapme">I'd choose <strong>sitting together in tuition again</strong>, learning the Hitler chapter while Sir was teaching, and then <strong>going home together on our bicycles</strong>. 🚲</div>
+<div class="card">I miss those ordinary moments. I miss the simplicity of those days. I didn't know back then that they were the best days. 🥹<span class="mr">Tevha kalat navhta, pan to kaal kiti sundar hota.</span></div>
+<p class="cap">"Funny how the ordinary days become the memories we wish we could live again."</p>
+</div>
+</section>
+
+<!-- 13 LETTER (no Marathi, as asked) -->
+<section class="slide" data-title="Letter">
+<div class="wrap">
+<h2>Things I Never Properly Told You 💌</h2>
+<div class="letter">
+<span class="seal">🎀</span>
+<p>Dear Saee,</p>
+<h3>You became the sister I never had</h3>
+<p>I don't have a sister in my family. You became that person in my life. You aren't my sister by blood, but I genuinely consider you my sister. If this is my last moment on earth and I have to meet one person after my parents, it would be you.</p>
+<h3>I'm not a perfect brother</h3>
+<p>I know I'm not a perfect brother. I make mistakes. Sometimes I don't express myself properly, and sometimes I act like I don't care. But deep down, I care about the people who matter to me, and you are one of them.</p>
+<h3>I pretend not to care</h3>
+<p>I sometimes act unbothered. I have an ego, I overthink, and I love myself a lot. I even jokingly call myself a narcissist. But the truth is, I care about people more than I show. And you were the first person I put before myself. You were the first person who had priority over me. I'm not saying this to sound better than anyone, I'm just being honest with you.</p>
+<h3>I'm afraid of losing you</h3>
+<p>I've never said this to you openly: I genuinely fear that we might lose this bond. I believe losing you would hurt me even more than losing Arya Kakade did. It would be an extremely painful loss, and I don't know how easily I'd move forward from it. You're one of the very few people on this earth who knows my real story. You know the real me. I don't want us to become strangers. This is mine to carry, Butki. You don't owe me anything for it. I just wanted you to know.</p>
+<h3>Please never misunderstand me</h3>
+<p>I don't want you to misunderstand me the way other girls have in the past. I'm not always good at expressing myself. Sometimes I may seem careless, sometimes absent, but that doesn't mean I've stopped caring. If something bothers you, talk to me. If you feel insecure, tell me. If you have doubts about something I did, ask me directly. I'd always rather have an honest conversation than let misunderstandings grow.</p>
+<h3>About Tanishka</h3>
+<p>I may consider Tanishka a sister too, but she doesn't have the same special place in my heart that you do. You have your own unique place. I don't want you to feel insecure about her. If someone says something about you, I want to form my own opinion based on my experiences with you, not blindly listen to other people. I want to trust you and talk to you directly.</p>
+<h3>About Sanchi, and a different kind of love</h3>
+<p>Sanchi is part of my romantic life. A girlfriend's love and a sister's love are two completely different things. I spent around two hours of my day making Sanchi's birthday card, but this website for you has taken about nine hours of my day. That should tell you how much effort I wanted to put into this gift. They're different, and each has its own meaning, so please don't compare them. Even if you aren't jealous or insecure, I still wanted you to know. And if something ever bothers you, please talk to me instead of making assumptions.</p>
+<p class="sign">always yours,<br>your brother 💗</p>
+</div>
+</div>
+</section>
+
+<!-- 14 SORRY -->
+<section class="slide" data-title="Sorry">
+<div class="wrap">
+<h2>I'm Sorry, Butki 🥺</h2>
+<div class="scene" style="height:140px"><span class="e big chick" style="left:44%;top:22%">🎁</span><span class="e mid twinkle" style="left:18%;top:28%">🎂</span><span class="e mid twinkle" style="right:18%;top:28%;animation-delay:.6s">🎈</span></div>
+<div class="card">I'm genuinely sorry that I couldn't come to your birthday. I couldn't send you a gift, and I couldn't wish you at 12 AM.<span class="mr">Sorry re Butki, mala maaf kar.</span></div>
+<div class="card">I wasn't feeling well because of my <strong>shoulder injury</strong>. My writing arm was hurt and I was recovering. I was also staying in a separate room where I didn't have my phone or normal access to things. I mostly had my books and video games, and I couldn't stay awake until midnight.<span class="mr">Khandyala lagla hota, ani mobile pan navhta majhyakade.</span></div>
+<div class="card tapme">Please don't misunderstand my absence. It doesn't mean I forgot your birthday. I'm sorry I couldn't celebrate with you the way I wanted to. 💗<span class="mr">Tuza vadhdivas mi visarlo nahi, kadhich nahi.</span></div>
+<div class="card" style="text-align:center;background:linear-gradient(135deg,#fff,#ffe3f0)"><strong>My promise 🤞</strong><br>After I recover, I'll visit you on <strong>24 December</strong> and give you your gift in person.<span class="mr">24 December la mi nakki yeto, he majha vachan ahe.</span></div>
+</div>
+</section>
+
+<!-- 15 UNFINISHED DAY -->
+<section class="slide" data-title="Our unfinished day">
+<div class="wrap">
+<h2>The Day I Want to Give You 🌈</h2>
+<div class="scene" style="height:190px;background:linear-gradient(180deg,#bfe3ff,#ffe3f0)">
+<div class="fadeA e" style="inset:0;animation-duration:7s">
+<span class="e big" style="left:6%;top:10%">🏔️</span><span class="e big" style="right:6%;top:6%">🏔️</span><span class="e sm drift" style="left:40%;top:14%">☁️</span>
+<div class="road e" style="height:38px"></div><span class="e big bike" style="bottom:30px">🚗</span>
+</div>
+<div class="fadeB e" style="inset:0;animation-duration:7s;background:linear-gradient(180deg,#ffc4dd,#e2ccff)">
+<span class="e big" style="left:38%;top:18%;font-size:72px">🗼</span>
+<span class="e mid twinkle" style="left:12%;top:20%">✨</span><span class="e mid twinkle" style="right:12%;top:24%;animation-delay:.6s">💗</span>
+<span class="e mid" style="left:14%;bottom:16px">🥐</span><span class="e mid" style="right:14%;bottom:16px">🦢</span>
+</div>
+</div>
+<div class="card">You once told me you want to live freely, without restrictions, and explore the world. I remember that, Butki. And I have one wish: I want to spend <strong>one proper day</strong> with you. Just the two of us.<span class="mr">Fakt tu ani mi, ek khara divas.</span></div>
+<div class="card">No unnecessary tension. No family pressure. No societal pressure. No restrictions. We'd go somewhere by bike or car, explore places, talk, laugh and enjoy life. 🏔️🗼</div>
+<div class="card tapme">I know I can't give you an entire life without restrictions. But I would love to give you that one day of the freedom you dream about. And I'm still waiting for it. 🌈<span class="mr">Mi aajunhi tya diwasachi vaat pahtoy.</span></div>
+<p class="cap">"Your dream of freedom is something I haven't forgotten, Butki. I'm still waiting for our day."</p>
+</div>
+</section>
+
+<!-- 16 GALLERY -->
+<section class="slide" data-title="Our little gallery">
+<div class="wrap">
+<h2>Our Little Gallery 📸</h2>
+<p class="sub">Tap a photo to see it bigger 💗</p>
+<div class="grid">
+<div class="polaroid" data-lb><div class="ph"><img src="candid.jpg" alt="A candid photo of us" loading="lazy"></div><div class="pcap">A candid one 📸</div></div>
+<div class="polaroid" data-lb><div class="ph"><img src="garba-pair.jpg" alt="Us on Garba night" loading="lazy"></div><div class="pcap">Garba night 💃</div></div>
+<div class="polaroid" data-lb><div class="ph"><img src="feeding.jpg" alt="The feeding moment" loading="lazy"></div><div class="pcap">The feeding moment 🥹</div></div>
+<div class="polaroid" data-lb><div class="ph"><img src="pink-pair.jpg" alt="Pink pair" loading="lazy"></div><div class="pcap">Pink pair 🎀</div></div>
+</div>
+<p class="cap">more memories coming soon… 💗</p>
+</div>
+</section>
+
+<!-- 17 FINALE -->
+<section class="slide" data-title="Birthday surprise">
+<div class="wrap">
+<h2>Make a wish, Butki 🎂</h2>
+<p class="sub">Tap each candle to light it ✨</p>
+<div class="cake-wrap">
+<div class="cake">
+<div class="layer l1"><div class="frost"></div></div>
+<div class="layer l2"><div class="frost"></div></div>
+<button class="candle" aria-label="Light candle 1"></button>
+<button class="candle" aria-label="Light candle 2"></button>
+<button class="candle" aria-label="Light candle 3"></button>
+</div>
+</div>
+<div class="cake-msg" id="cakeMsg">
+<div class="letter">
+<span class="seal">🎀</span>
+<p>Happy Birthday, Butki. ❤️</p>
+<p>I don't know whether I have been the perfect brother you deserve, but I hope you know that I genuinely care about you.</p>
+<p>We may not be related by blood, but that has never changed the place you have in my heart.</p>
+<p>From the Polynomials and Tissues classroom to our 2 AM conversations, bicycle rides, silly arguments, Garba night and all the memories in between, I remember so many little things.</p>
+<p>I don't know what the future holds or how busy life will make us, but I hope we never become strangers.</p>
+<p>Never hesitate to talk to me. Never feel that you have to hide something because I might judge you.</p>
+<p>I may not always express myself perfectly, but I will always try to be there for you.</p>
+<p>Keep being that childish, emotional, creative, dreamy Badmash.</p>
+<p>Keep dreaming about Kashmir, Paris and a life where you can be completely free.</p>
+<p>And please don't forget that we still have our unfinished day, our unfinished reel and many more memories to create.</p>
+<p>I'm still waiting for that day.</p>
+<p>Vadhdivsachya khup khup shubhechha, Butki! 🎉</p>
+<p>Happy Birthday, my little Butki.</p>
+<p class="sign">Your brother, always. 💗</p>
+</div>
+</div>
+</div>
+</section>
+
+</main>
+
+<nav id="nav" hidden>
+<button class="navbtn" id="prev" aria-label="Previous page">‹</button>
+<div id="dots" aria-hidden="true"></div>
+<button class="navbtn" id="next" aria-label="Next page">›</button>
+</nav>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const ambient=$('#ambient'), fx=$('#fx'), deck=$('#deck'), toastEl=$('#toast');
+const rand=(a,b)=>a+Math.random()*(b-a);
+
+/* ---------- ambient: hearts, petals, butterflies ---------- */
+const floaters=['💗','🎀','💕','✨','🌸','🦋','💖'];
+for(let i=0;i<14;i++){
+  const s=document.createElement('span');
+  s.className='float'; s.textContent=floaters[i%floaters.length];
+  s.style.left=rand(0,100)+'vw'; s.style.fontSize=rand(14,32)+'px';
+  s.style.animationDuration=rand(10,20)+'s'; s.style.animationDelay=(-rand(0,14))+'s';
+  s.style.setProperty('--dx',rand(-40,40)+'px'); s.style.setProperty('--rot',rand(-60,60)+'deg');
+  ambient.appendChild(s);
+}
+for(let i=0;i<8;i++){
+  const p=document.createElement('span');
+  p.className='petal'; p.textContent='🌸';
+  p.style.left=rand(0,100)+'vw'; p.style.fontSize=rand(12,20)+'px';
+  p.style.animationDuration=rand(9,16)+'s'; p.style.animationDelay=(-rand(0,12))+'s';
+  p.style.setProperty('--dx',rand(-80,80)+'px');
+  ambient.appendChild(p);
+}
+['🦋','🦋'].forEach((b,i)=>{
+  const el=document.createElement('span');
+  el.className='butterfly'; el.textContent=b;
+  el.style.top=(22+i*34)+'vh'; el.style.animationDelay=(-i*11)+'s'; el.style.animationDuration=(20+i*6)+'s';
+  ambient.appendChild(el);
+});
+
+/* ---------- helpers ---------- */
+let toastTimer;
+function toast(t){
+  toastEl.textContent=t; toastEl.classList.add('show');
+  clearTimeout(toastTimer); toastTimer=setTimeout(()=>toastEl.classList.remove('show'),2800);
+}
+function pop(x,y,list){
+  const e=document.createElement('span');
+  e.className='pop'; e.textContent=list[Math.floor(Math.random()*list.length)];
+  e.style.left=x+'px'; e.style.top=y+'px'; e.style.setProperty('--dx',rand(-60,60)+'px');
+  document.body.appendChild(e); setTimeout(()=>e.remove(),1000);
+}
+function confetti(n){
+  const colors=['#ff8cb8','#b79cf5','#ffd6e8','#f2d49b','#ffb3d1','#d6c4ff','#fff'];
+  for(let i=0;i<(n||70);i++){
+    const c=document.createElement('i');
+    c.className='confetti'; c.style.left=rand(0,100)+'vw';
+    c.style.background=colors[i%colors.length];
+    c.style.setProperty('--cx',rand(-120,120)+'px'); c.style.setProperty('--cr',rand(200,900)+'deg');
+    c.style.animationDelay=rand(0,.8)+'s';
+    fx.appendChild(c); setTimeout(()=>c.remove(),4000);
+  }
+}
+function heartsUp(){
+  for(let i=0;i<14;i++) setTimeout(()=>pop(rand(40,window.innerWidth-40),window.innerHeight-120,['💗','💖','💕','🎀']),i*90);
+}
+
+/* tap anywhere = little pop */
+document.addEventListener('pointerdown',e=>{
+  if(e.target.closest('#nav,#topbar')) return;
+  pop(e.clientX,e.clientY,['💗','✨','🌸','💖','🦋','🎀']);
+});
+
+/* ---------- envelope intro ---------- */
+$('#openBtn').addEventListener('click',()=>{
+  $('#envelope').classList.add('open');
+  $('#openBtn').disabled=true;
+  confetti(60); heartsUp();
+  setTimeout(()=>{
+    $('#intro').classList.add('gone');
+    $('#deck').hidden=false; $('#topbar').hidden=false; $('#nav').hidden=false;
+    setActive(0);
+    setTimeout(()=>{$('#intro').remove();toast('Tap 🎵 on the top right for music 💗');},900);
+  },1500);
+});
+
+/* ---------- deck ---------- */
+const slides=$$('.slide'), dotsEl=$('#dots'), prev=$('#prev'), next=$('#next');
+let idx=0;
+slides.forEach(()=>dotsEl.appendChild(document.createElement('i')));
+function setActive(i){
+  idx=i;
+  slides.forEach((s,k)=>s.classList.toggle('active',k===i));
+  [...dotsEl.children].forEach((d,k)=>d.classList.toggle('on',k===i));
+  prev.disabled=i===0; next.disabled=i===slides.length-1;
+}
+function go(i){
+  i=Math.max(0,Math.min(slides.length-1,i));
+  deck.scrollTo({left:i*deck.clientWidth,behavior:'smooth'});
+}
+prev.addEventListener('click',()=>go(idx-1));
+next.addEventListener('click',()=>go(idx+1));
+$$('[data-go]').forEach(b=>b.addEventListener('click',()=>go(+b.dataset.go)));
+deck.addEventListener('scroll',()=>{
+  const i=Math.round(deck.scrollLeft/deck.clientWidth);
+  if(i!==idx && i>=0 && i<slides.length) setActive(i);
+},{passive:true});
+window.addEventListener('resize',()=>deck.scrollTo({left:idx*deck.clientWidth,behavior:'auto'}));
+
+/* ---------- small interactions ---------- */
+$('#traits').addEventListener('click',e=>{
+  const c=e.target.closest('.chip'); if(c) c.classList.toggle('on');
+});
+$('#missChips').addEventListener('click',e=>{
+  const c=e.target.closest('.chip'); if(!c) return;
+  $$('#missChips .chip').forEach(x=>x.classList.remove('on'));
+  c.classList.add('on'); $('#missOut').textContent=c.dataset.t;
+});
+$('#teddy').addEventListener('click',()=>toast('Hi Saee! 🧸💗'));
+
+/* ---------- photo lightbox ---------- */
+const lb=$('#lightbox');
+document.addEventListener('click',e=>{
+  const p=e.target.closest('[data-lb]');
+  if(p && !lb.classList.contains('show')){
+    lb.innerHTML=''; lb.appendChild(p.cloneNode(true)); lb.classList.add('show');
+  }
+});
+lb.addEventListener('click',e=>{ e.stopPropagation(); lb.classList.remove('show'); lb.innerHTML=''; });
+
+/* ---------- birthday cake ---------- */
+const candles=$$('.candle');
+candles.forEach(c=>c.addEventListener('click',()=>{
+  if(c.classList.contains('lit')) return;
+  c.classList.add('lit');
+  const r=c.getBoundingClientRect(); pop(r.left,r.top-10,['🔥','✨','💗']);
+  const left=candles.filter(x=>!x.classList.contains('lit')).length;
+  if(left===0){
+    confetti(90); heartsUp();
+    const m=$('#cakeMsg'); m.classList.add('show');
+    setTimeout(()=>m.scrollIntoView({behavior:'smooth',block:'start'}),700);
+  } else toast(left+' more to go! 🕯️');
+}));
+
+/* ---------- music ---------- */
+const bgm=$('#bgm'), mbtn=$('#musicBtn'), mtxt=$('#musicTxt');
+bgm.volume=.6;
+function musicUI(on){
+  mbtn.classList.toggle('on',on); mbtn.setAttribute('aria-pressed',on?'true':'false');
+  mtxt.textContent=on?'Pause':'Music';
+}
+mbtn.addEventListener('click',()=>{
+  mbtn.classList.remove('attn');
+  if(bgm.paused){
+    bgm.play().then(()=>musicUI(true)).catch(()=>{toast('Could not play the song. Check the file name 🎵');musicUI(false);});
+  } else { bgm.pause(); musicUI(false); }
+});
+bgm.addEventListener('error',()=>toast('Music file not found. Keep it in the same folder 🎵'));
+})();
+</script>
+</body>
+</html>
